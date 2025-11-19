@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parker & Kassidy - Wedding</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .initials {
+            font-size: 5rem;
+            font-weight: 300;
+            letter-spacing: 0.5rem;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .ampersand {
+            font-family: Georgia, serif;
+            font-style: italic;
+            font-size: 3rem;
+            color: #7f8c8d;
+            margin: 0 1rem;
+        }
+
+        .names {
+            font-size: 2.5rem;
+            font-weight: 300;
+            margin-bottom: 2rem;
+            color: #34495e;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        .divider {
+            width: 100px;
+            height: 1px;
+            background: #bdc3c7;
+            margin: 2rem auto;
+            animation: expandWidth 1s ease-out 0.6s both;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            font-weight: 300;
+            color: #7f8c8d;
+            margin-top: 2rem;
+            animation: fadeIn 1s ease-out 0.9s both;
+        }
+
+        .details-section {
+            padding: 5rem 2rem;
+            background: white;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 300;
+            color: #2c3e50;
+            margin-bottom: 3rem;
+            letter-spacing: 0.1rem;
+        }
+
+        .details-grid {
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+
+        .detail-card {
+            padding: 2rem;
+            border-radius: 10px;
+            background: #f8f9fa;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .detail-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .detail-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .detail-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .detail-info {
+            font-size: 1.1rem;
+            color: #7f8c8d;
+        }
+
+        .tbd {
+            font-style: italic;
+            color: #95a5a6;
+        }
+
+        .rsvp-section {
+            padding: 5rem 2rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            text-align: center;
+            color: white;
+        }
+
+        .rsvp-title {
+            font-size: 2rem;
+            font-weight: 300;
+            margin-bottom: 1.5rem;
+            letter-spacing: 0.1rem;
+        }
+
+        .rsvp-text {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .email-link {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: white;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            font-size: 1.1rem;
+        }
+
+        .email-link:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .footer {
+            padding: 2rem;
+            text-align: center;
+            background: #2c3e50;
+            color: #ecf0f1;
+            font-size: 0.9rem;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes expandWidth {
+            from {
+                width: 0;
+            }
+            to {
+                width: 100px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .initials {
+                font-size: 3.5rem;
+            }
+
+            .names {
+                font-size: 1.8rem;
+            }
+
+            .subtitle {
+                font-size: 1.2rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .details-grid {
+                gap: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <div class="hero-content">
+            <div class="initials">
+                P <span class="ampersand">&</span> K
+            </div>
+            <h1 class="names">Parker Howell & Kassidy McCrary</h1>
+            <div class="divider"></div>
+            <p class="subtitle">We're getting married!</p>
+        </div>
+    </section>
+
+    <section class="details-section">
+        <h2 class="section-title">Wedding Details</h2>
+        <div class="details-grid">
+            <div class="detail-card">
+                <div class="detail-icon">📅</div>
+                <h3 class="detail-title">Date</h3>
+                <p class="detail-info tbd">To be determined</p>
+            </div>
+            <div class="detail-card">
+                <div class="detail-icon">📍</div>
+                <h3 class="detail-title">Location</h3>
+                <p class="detail-info tbd">To be determined</p>
+            </div>
+            <div class="detail-card">
+                <div class="detail-icon">⏰</div>
+                <h3 class="detail-title">Time</h3>
+                <p class="detail-info tbd">To be determined</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="rsvp-section">
+        <h2 class="rsvp-title">Save the Date</h2>
+        <p class="rsvp-text">More details coming soon. We can't wait to celebrate with you!</p>
+        <a href="mailto:wedding@example.com" class="email-link">Contact Us</a>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2024 Parker & Kassidy. All rights reserved.</p>
+    </footer>
+</body>
+</html>
